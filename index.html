@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Caption Link Gallery with Ad Banner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        #upload-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        input, textarea, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            width: 80%;
+            box-sizing: border-box;
+        }
+        input[type="file"] {
+            border: 1px solid #ccc;
+        }
+        input[type="text"], textarea {
+            border: 1px solid #ccc;
+        }
+        textarea {
+            height: 60px;
+            resize: vertical;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .gallery-item p {
+            padding: 10px;
+            margin: 0;
+            font-size: 16px;
+            color: #333;
+        }
+        .gallery-item a {
+            display: block;
+            padding: 10px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+        .gallery-item a:hover {
+            text-decoration: underline;
+        }
+        #ad-banner {
+            margin: 30px auto;
+            max-width: 728px;
+            text-align: center;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        #ad-banner img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        @media (max-width: 600px) {
+            #gallery {
+                grid-template-columns: 1fr;
+            }
+            #ad-banner {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Photo Caption Link Gallery</h1>
+    <div id="upload-section">
+        <input type="file" id="photoInput" accept="image/*" required>
+        <textarea id="captionInput" placeholder="Caption daalain" required></textarea>
+        <input type="text" id="linkInput" placeholder="Link daalain" required>
+        <button onclick="addPhoto()">Upload</button>
+    </div>
+    <div id="gallery"></div>
+    <div id="ad-banner">
+        <!-- Ad Banner Code Yahan Daalen -->
+        <p>Ad Banner Placeholder</p>
+        <!-- Example: Google AdSense Code ya Image Banner -->
+        <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="YOUR-AD-CLIENT-ID"
+             data-ad-slot="YOUR-AD-SLOT-ID"
+             data-ad-format="auto"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script> -->
+        <!-- Ya fir ek image banner -->
+        <!-- <a href="YOUR-AD-LINK" target="_blank"><img src="YOUR-BANNER-IMAGE-URL" alt="Ad Banner"></a> -->
+    </div>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '8e481dd3cafb31bd830e5fc6fb501450',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/8e481dd3cafb31bd830e5fc6fb501450/invoke.js"></script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '8e481dd3cafb31bd830e5fc6fb501450',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/8e481dd3cafb31bd830e5fc6fb501450/invoke.js"></script>
+
+<script async="async" data-cfasync="false" src="//pl26765518.profitableratecpm.com/9293f8a28140c43cede8524408ad6b81/invoke.js"></script>
+<div id="container-9293f8a28140c43cede8524408ad6b81"></div>
+    <script>
+        // Load saved photos from localStorage
+        let photos = JSON.parse(localStorage.getItem('photos')) || [];
+
+        // Function to display photos in gallery
+        function displayPhotos() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+            photos.forEach(photo => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <img src="${photo.src}" alt="Uploaded Photo">
+                    <p>${photo.caption}</p>
+                    <a href="${photo.link}" target="_blank">${photo.link}</a>
+                `;
+                gallery.appendChild(item);
+            });
+        }
+
+        // Function to add a new photo, caption, and link
+        function addPhoto() {
+            const photoInput = document.getElementById('photoInput');
+            const captionInput = document.getElementById('captionInput');
+            const linkInput = document.getElementById('linkInput');
+            
+            if (photoInput.files.length === 0 || !captionInput.value || !linkInput.value) {
+                alert('Kripaya photo, caption, aur link teeno daalain!');
+                return;
+            }
+
+            const file = photoInput.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                photos.push({
+                    src: e.target.result,
+                    caption: captionInput.value,
+                    link: linkInput.value
+                });
+                localStorage.setItem('photos', JSON.stringify(photos));
+                displayPhotos();
+                photoInput.value = '';
+                captionInput.value = '';
+                linkInput.value = '';
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Display photos on page load
+        displayPhotos();
+    </script>
+</body>
+</html>
+
+<script type="text/javascript">
+	atOptions = {
+		'key' : '8e481dd3cafb31bd830e5fc6fb501450',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/8e481dd3cafb31bd830e5fc6fb501450/invoke.js"></script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '8e481dd3cafb31bd830e5fc6fb501450',
+		'format' : 'iframe',
+		'height' : 250,
+		'width' : 300,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/8e481dd3cafb31bd830e5fc6fb501450/invoke.js"></script>
+
+<script async="async" data-cfasync="false" src="//pl26765518.profitableratecpm.com/9293f8a28140c43cede8524408ad6b81/invoke.js"></script>
+<div id="container-9293f8a28140c43cede8524408ad6b81"></div>
